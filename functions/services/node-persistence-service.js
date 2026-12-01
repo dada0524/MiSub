@@ -48,6 +48,7 @@ const REAL_PROXY_PROTOCOLS = [
     'naive+quic://',
     'wireguard://',
     'mierus://',
+    'mieru://',
 ];
 
 function isRealNodeUrl(value) {

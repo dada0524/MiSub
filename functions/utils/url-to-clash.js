@@ -1487,7 +1487,7 @@ function parseSsdUrl(url) {
 export function urlToClashProxy(url) {
     if (!url || typeof url !== 'string') return null;
 
-    if (/^mierus:\/\//i.test(url)) {
+    if (/^mierus?:\/\//i.test(url)) {
         return parseMierusUrl(url);
     }
 

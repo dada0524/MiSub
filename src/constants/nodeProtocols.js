@@ -24,6 +24,7 @@ export const COMMON_NODE_PROTOCOLS = [
     'https',
     'wireguard',
     'mierus',
+    'mieru',
 ];
 
 export function createProtocolRegex(protocols, caseInsensitive = true) {

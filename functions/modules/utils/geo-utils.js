@@ -1011,7 +1011,8 @@ export function parseNodeInfo(nodeUrl) {
     }
 
     // mieru 官方分享链接通常不带 #名称，通用兜底会把 userinfo 里的用户名当成节点名
-    const mieruProxy = protocol === 'mierus' ? parseMierusUrl(nodeUrl) : null;
+    const isMieru = protocol === 'mierus' || protocol === 'mieru';
+    const mieruProxy = isMieru ? parseMierusUrl(nodeUrl) : null;
     if (!nodeName && mieruProxy) {
         nodeName = mieruProxy.name;
     }
@@ -1204,7 +1205,7 @@ export function parseNodeInfo(nodeUrl) {
                     }
                 }
             }
-        } else if (protocol === 'mierus') {
+        } else if (isMieru) {
             // mieru 官方格式的端口在查询参数 port= 里，通用解析取不到
             if (mieruProxy) {
                 server = mieruProxy.server;

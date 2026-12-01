@@ -15,7 +15,7 @@ export function extractNodeName(url) {
         }
         const protocolIndex = url.indexOf('://');
         if (protocolIndex === -1) return '';
-        const protocol = url.substring(0, protocolIndex);
+        const protocol = url.substring(0, protocolIndex).toLowerCase();
         const mainPart = url.substring(protocolIndex + 3).split('#')[0];
         switch (protocol) {
             case 'vmess': {
@@ -71,6 +71,7 @@ export function extractNodeName(url) {
                     }
                 }
                 return '';
+            case 'mieru':
             case 'mierus':
                 // 官方分享链接不带 #名称，用和后端一致的 Mieru-<服务器> 作为默认名
                 return parseMierusUrl(url)?.name || '';
@@ -125,14 +126,14 @@ export function extractHostAndPort(url) {
         const protocolEndIndex = url.indexOf('://');
         if (protocolEndIndex === -1) throw new Error(t('utils.invalidUrlMissingProtocol'));
 
-        const protocol = url.substring(0, protocolEndIndex);
+        const protocol = url.substring(0, protocolEndIndex).toLowerCase();
 
         const fragmentStartIndex = url.indexOf('#');
         const mainPartEndIndex = fragmentStartIndex === -1 ? url.length : fragmentStartIndex;
         let mainPart = url.substring(protocolEndIndex + 3, mainPartEndIndex);
 
         // --- Mieru 专用处理：官方格式的端口在查询参数 port= 里 ---
-        if (protocol === 'mierus') {
+        if (protocol === 'mierus' || protocol === 'mieru') {
             const proxy = parseMierusUrl(url);
             if (!proxy) throw new Error(t('utils.customParseFailed'));
             // 端口范围取起始端口用于测试连通性

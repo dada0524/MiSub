@@ -27,7 +27,7 @@
             if (!url) return 'unknown';
             const lowerUrl = url.toLowerCase();
             if (lowerUrl.startsWith('anytls://')) return 'anytls';
-            if (lowerUrl.startsWith('mierus://')) return 'mieru';
+            if (/^mierus?:\/\//.test(lowerUrl)) return 'mieru';
             if (lowerUrl.startsWith('hysteria2://') || lowerUrl.startsWith('hy2://'))
                 return 'hysteria2';
             if (lowerUrl.startsWith('hysteria://') || lowerUrl.startsWith('hy://'))

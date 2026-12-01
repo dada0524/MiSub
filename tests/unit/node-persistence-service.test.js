@@ -135,6 +135,22 @@ describe('D1 节点持久化服务（单行快照）', () => {
         expect(snapshot.userInfo).toEqual({ upload: 1, download: 2, total: 10 });
     });
 
+    it('明文 mieru:// 节点在刷新和读取 D1 快照后仍被保留', async () => {
+        const link =
+            'mieru://demo:example-password@mieru.example.com:25557?profile=default&protocol=TCP&multiplexing=MULTIPLEXING_LOW#snapshot-node';
+        vi.stubGlobal('fetch', vi.fn(async () => new Response(link, { status: 200 })));
+        const env = { MISUB_DB: createD1() };
+
+        const result = await refreshSubscriptionSnapshot(env, SUB, { reason: 'test' });
+        expect(result.success).toBe(true);
+        expect(result.nodeCount).toBe(1);
+
+        const snapshot = await getNodeSnapshotForOutput(env, SUB);
+        expect(snapshot.nodeCount).toBe(1);
+        expect(snapshot.nodes[0]).toMatch(/^mieru:\/\//);
+        expect(snapshot.nodes[0]).toContain('@mieru.example.com:25557?');
+    });
+
     it('入库前按机场订阅的 exclude 过滤，不保存垃圾节点', async () => {
         vi.stubGlobal(
             'fetch',

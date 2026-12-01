@@ -73,12 +73,13 @@ function safeDecode(value) {
 }
 
 /**
- * mierus:// 链接 → Mihomo mieru 节点对象。
+ * mierus:// 或明文 mieru:// 链接 → Mihomo mieru 节点对象。
+ * 明文 mieru:// 是兼容写法；官方 mieru:// Base64/Protobuf 配置不在此处解码。
  * 缺少服务器、端口、用户名或密码时返回 null：Mihomo 对这类节点会报错并拒绝整份配置，
  * 丢弃单个节点比让整个订阅不可用更好。
  */
 export function parseMierusUrl(url) {
-    if (typeof url !== 'string' || !/^mierus:\/\//i.test(url)) return null;
+    if (typeof url !== 'string' || !/^mierus?:\/\//i.test(url)) return null;
 
     const body = url.slice(url.indexOf('//') + 2);
     const hashIndex = body.lastIndexOf('#');
@@ -94,6 +95,8 @@ export function parseMierusUrl(url) {
 
     // 官方格式：用户名和密码在 userinfo 里；旧格式：在查询参数里
     const atIndex = authority.lastIndexOf('@');
+    // 仅兼容带 userinfo 的明文 mieru://，避免将 Protobuf 载荷误读成主机名。
+    if (/^mieru:\/\//i.test(url) && atIndex < 0) return null;
     const userInfo = atIndex < 0 ? '' : authority.slice(0, atIndex);
     const hostPort = atIndex < 0 ? authority : authority.slice(atIndex + 1);
     let username = query.get('username') ?? '';
