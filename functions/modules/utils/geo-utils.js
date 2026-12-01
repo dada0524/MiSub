@@ -3,6 +3,8 @@
  * 提供节点地区识别和相关功能
  */
 
+import { parseMierusUrl } from '../../utils/mieru-url.js';
+
 /**
  * 地区关键词映射表
  * 支持多语言地区识别
@@ -1008,6 +1010,12 @@ export function parseNodeInfo(nodeUrl) {
         }
     }
 
+    // mieru 官方分享链接通常不带 #名称，通用兜底会把 userinfo 里的用户名当成节点名
+    const mieruProxy = protocol === 'mierus' ? parseMierusUrl(nodeUrl) : null;
+    if (!nodeName && mieruProxy) {
+        nodeName = mieruProxy.name;
+    }
+
     // 如果没有名称，从URL生成一个
     if (!nodeName) {
         // 从URL中提取一些信息作为名称
@@ -1195,6 +1203,12 @@ export function parseNodeInfo(nodeUrl) {
                         port = parts[1];
                     }
                 }
+            }
+        } else if (protocol === 'mierus') {
+            // mieru 官方格式的端口在查询参数 port= 里，通用解析取不到
+            if (mieruProxy) {
+                server = mieruProxy.server;
+                port = String(mieruProxy.port ?? mieruProxy['port-range'] ?? '');
             }
         } else {
             // 通用格式: protocol://user@host:port... 或 protocol://host:port...

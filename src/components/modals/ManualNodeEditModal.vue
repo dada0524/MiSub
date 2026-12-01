@@ -82,6 +82,7 @@
         if (!url) return null;
         const lowerUrl = url.toLowerCase().trim();
         if (lowerUrl.startsWith('anytls://')) return { name: 'AnyTLS', color: 'slate' };
+        if (lowerUrl.startsWith('mierus://')) return { name: 'Mieru', color: 'sky' };
         if (lowerUrl.startsWith('v2rayn://')) return { name: 'v2rayN', color: 'blue' };
         if (lowerUrl.startsWith('hysteria2://') || lowerUrl.startsWith('hy2://'))
             return { name: 'HY2', color: 'purple' };
@@ -203,6 +204,7 @@
 
     const protocolColorMap = {
         slate: 'text-slate-500 dark:text-slate-400',
+        sky: 'text-sky-500 dark:text-sky-400',
         purple: 'text-purple-500 dark:text-purple-400',
         fuchsia: 'text-fuchsia-500 dark:text-fuchsia-400',
         rose: 'text-rose-500 dark:text-rose-400',

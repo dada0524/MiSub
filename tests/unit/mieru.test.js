@@ -15,8 +15,8 @@ const MIHOMO_MIERU_YAML = `proxies:
     password: '[REDACTED]'
     transport: TCP
     udp: true
-    multiplexing: true
-    handshake-mode: standard
+    multiplexing: MULTIPLEXING_LOW
+    handshake-mode: HANDSHAKE_STANDARD
     mtu: 1400
     profile: default
 `;
@@ -29,14 +29,14 @@ describe('Mihomo mieru YAML 导入', () => {
         expect(urlToClashProxy(nodes[0].url)).toMatchObject({
             type: 'mieru', name: 'Mieru 文档节点', server: 'mieru.example.com', port: 443,
             username: '[REDACTED]', password: '[REDACTED]', transport: 'TCP', udp: true,
-            multiplexing: true, 'handshake-mode': 'standard', mtu: 1400, profile: 'default',
+            multiplexing: 'MULTIPLEXING_LOW', 'handshake-mode': 'HANDSHAKE_STANDARD', mtu: 1400, profile: 'default',
         });
     });
 
     it('round-trips Mieru fields and safely encodes reserved URL characters', () => {
         const proxy = { name: 'Mieru 节点 #1', type: 'mieru', server: 'mieru.example.com', port: 443,
             username: '[REDACTED]', password: '[REDACTED]&+/#', transport: 'TCP', udp: true,
-            multiplexing: true, 'handshake-mode': 'standard', mtu: 1400, profile: 'default' };
+            multiplexing: 'MULTIPLEXING_LOW', 'handshake-mode': 'HANDSHAKE_STANDARD', mtu: 1400, profile: 'default' };
         const url = convertClashProxyToUrl(proxy);
         expect(url).toMatch(/^mierus:\/\//);
         expect(urlToClashProxy(url)).toMatchObject(proxy);
@@ -57,7 +57,7 @@ describe('Mihomo mieru YAML 导入', () => {
         const output = yaml.load(generateProxiesOnly(nodeUrl));
         expect(output.proxies[0]).toMatchObject({ type: 'mieru', server: 'mieru.example.com', port: 443,
             username: '[REDACTED]', password: '[REDACTED]', transport: 'TCP', udp: true,
-            multiplexing: true, 'handshake-mode': 'standard', mtu: 1400, profile: 'default' });
+            multiplexing: 'MULTIPLEXING_LOW', 'handshake-mode': 'HANDSHAKE_STANDARD', mtu: 1400, profile: 'default' });
     });
 
     it('应将 mierus URL 经 Clash 订阅生成器输出为 Mihomo 节点', () => {
@@ -66,7 +66,7 @@ describe('Mihomo mieru YAML 导入', () => {
         expect(output.proxies[0]).toMatchObject({
             name: expect.stringContaining('Mieru 文档节点'), server: 'mieru.example.com', port: 443,
             username: '[REDACTED]', password: '[REDACTED]', transport: 'TCP', udp: true,
-            multiplexing: true, 'handshake-mode': 'standard', mtu: 1400, profile: 'default',
+            multiplexing: 'MULTIPLEXING_LOW', 'handshake-mode': 'HANDSHAKE_STANDARD', mtu: 1400, profile: 'default',
         });
     });
 
@@ -76,7 +76,7 @@ describe('Mihomo mieru YAML 导入', () => {
         expect(output.proxies[0]).toMatchObject({
             name: expect.stringContaining('Mieru 文档节点'), server: 'mieru.example.com', port: 443,
             username: '[REDACTED]', password: '[REDACTED]', transport: 'TCP', udp: true,
-            multiplexing: true, 'handshake-mode': 'standard', mtu: 1400, profile: 'default',
+            multiplexing: 'MULTIPLEXING_LOW', 'handshake-mode': 'HANDSHAKE_STANDARD', mtu: 1400, profile: 'default',
         });
     });
 });

@@ -1,4 +1,5 @@
 import { t } from '../i18n/index.js';
+import { parseMierusUrl } from '../../functions/utils/mieru-url.js';
 //
 // src/lib/utils.js
 //
@@ -70,6 +71,9 @@ export function extractNodeName(url) {
                     }
                 }
                 return '';
+            case 'mierus':
+                // 官方分享链接不带 #名称，用和后端一致的 Mieru-<服务器> 作为默认名
+                return parseMierusUrl(url)?.name || '';
             default:
                 if (url.startsWith('http')) return new URL(url).hostname;
                 return '';
@@ -126,6 +130,15 @@ export function extractHostAndPort(url) {
         const fragmentStartIndex = url.indexOf('#');
         const mainPartEndIndex = fragmentStartIndex === -1 ? url.length : fragmentStartIndex;
         let mainPart = url.substring(protocolEndIndex + 3, mainPartEndIndex);
+
+        // --- Mieru 专用处理：官方格式的端口在查询参数 port= 里 ---
+        if (protocol === 'mierus') {
+            const proxy = parseMierusUrl(url);
+            if (!proxy) throw new Error(t('utils.customParseFailed'));
+            // 端口范围取起始端口用于测试连通性
+            const port = proxy.port ?? String(proxy['port-range']).split('-')[0];
+            return { host: proxy.server, port: String(port) };
+        }
 
         // --- VMess 专用处理 ---
         if (protocol === 'vmess') {

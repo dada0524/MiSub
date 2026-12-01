@@ -1,4 +1,5 @@
 import { serializeXhttpExtra } from './xhttp-extra.js';
+import { buildMierusUrl } from './mieru-url.js';
 
 function base64Encode(str) {
     return btoa(unescape(encodeURIComponent(str)));
@@ -31,15 +32,10 @@ export function convertClashProxyToUrl(proxy) {
         const uriServer = formatUriServer(server);
         const port = proxy.port;
 
-        if (!server || !port) return null;
+        // mieru 可以只有 port-range 没有 port，必须在通用的端口检查之前处理
+        if (type === 'mieru') return buildMierusUrl(proxy, name);
 
-        if (type === 'mieru') {
-            const params = new URLSearchParams();
-            for (const key of ['username', 'password', 'transport', 'udp', 'multiplexing', 'handshake-mode', 'mtu', 'profile']) {
-                if (proxy[key] !== undefined && proxy[key] !== null) params.set(key, String(proxy[key]));
-            }
-            return `mierus://${formatUriServer(server)}:${port}?${params.toString()}#${encodeURIComponent(name)}`;
-        }
+        if (!server || !port) return null;
 
         if (type === 'http' || type === 'https') {
             const useTls = type === 'https' || proxy.tls === true;

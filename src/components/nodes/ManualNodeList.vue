@@ -27,6 +27,7 @@
             if (!url) return 'unknown';
             const lowerUrl = url.toLowerCase();
             if (lowerUrl.startsWith('anytls://')) return 'anytls';
+            if (lowerUrl.startsWith('mierus://')) return 'mieru';
             if (lowerUrl.startsWith('hysteria2://') || lowerUrl.startsWith('hy2://'))
                 return 'hysteria2';
             if (lowerUrl.startsWith('hysteria://') || lowerUrl.startsWith('hy://'))
@@ -60,6 +61,7 @@
         const p = protocol.value;
         const styles = {
             anytls: { text: 'AnyTLS', style: 'bg-slate-500/20 text-slate-500 dark:text-slate-400' },
+            mieru: { text: 'Mieru', style: 'bg-sky-500/20 text-sky-500 dark:text-sky-400' },
             vless: { text: 'VLESS', style: 'bg-blue-500/20 text-blue-500 dark:text-blue-400' },
             hysteria2: {
                 text: 'HY2',
